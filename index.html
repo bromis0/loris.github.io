@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ═══ PRIMARY META ══════════════════════════════════════════ -->
+  <title>Loris — Studioso di Lingua Italiana e Scienze Islamiche</title>
+  <meta name="description"
+        content="Loris è uno studioso italiano under-25 che ricerca lingua italiana (terminologia, uso, storia letteraria) e scienze islamiche (ermeneutica, metodologia giuridica). Rigore, precisione e ambizione intellettuale." />
+  <meta name="author" content="Loris" />
+  <meta name="keywords" content="lingua italiana, scienze islamiche, sociologia, ricerca, terminologia, usul al-fiqh, studioso, Italia" />
+
+  <!-- ═══ OPEN GRAPH ════════════════════════════════════════════ -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:title"       content="Loris — Studioso di Lingua Italiana e Scienze Islamiche" />
+  <meta property="og:description" content="Giovane ricercatore italiano. Lingua italiana, scienze islamiche, convergenza tra le due tradizioni grammaticali. Un'estetica della qualità che permea tutto." />
+  <meta property="og:locale"      content="it_IT" />
+
+  <!-- ═══ TWITTER CARD ══════════════════════════════════════════ -->
+  <meta name="twitter:card"        content="summary" />
+  <meta name="twitter:title"       content="Loris — Studioso di Lingua Italiana e Scienze Islamiche" />
+  <meta name="twitter:description" content="Giovane ricercatore italiano. Lingua italiana, scienze islamiche, convergenza tra le due tradizioni grammaticali." />
+
+  <!-- ═══ CANONICAL & LANGUAGE ══════════════════════════════════ -->
+  <link rel="canonical" href="https://example.com/" />
+
+  <!-- ═══ STRUCTURED DATA (JSON-LD) ════════════════════════════ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Loris",
+    "nationality": "Italian",
+    "description": "Studioso di lingua italiana e scienze islamiche. Ricercatore interdisciplinare con approccio epistemologico rigoroso.",
+    "knowsAbout": [
+      "Lingua italiana",
+      "Terminologia",
+      "Storia della lingua letteraria",
+      "Scienze islamiche",
+      "Ermeneutica dei testi sacri",
+      "Metodologia giuridica islamica",
+      "Usul al-fiqh",
+      "Sociologia"
+    ],
+    "url": "https://example.com"
+  }
+  </script>
+
+  <!-- ═══ FONTS ══════════════════════════════════════════════════ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Tenor+Sans&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────── */
+    :root {
+      --parchment:    #F7F4EE;
+      --ink:          #1A1714;
+      --gold:         #B8A07C;
+      --warm-grey:    #8A7F74;
+      --surface:      #EDE8DF;
+      --divider:      #D5CFC4;
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'EB Garamond', Georgia, serif;
+      --font-utility: 'Tenor Sans', sans-serif;
+
+      --spacing-lg:   4rem;
+      --spacing-xl:   7rem;
+
+      --max-w:        1100px;
+      --text-w:       660px;
+    }
+
+    /* ─── RESET ──────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 18px; }
+
+    body {
+      background-color: var(--parchment);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── SKIP LINK (accessibility) ──────────────────── */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 1rem;
+      background: var(--ink);
+      color: var(--parchment);
+      padding: 0.5rem 1rem;
+      font-family: var(--font-utility);
+      font-size: 0.75rem;
+      text-decoration: none;
+      z-index: 999;
+    }
+    .skip-link:focus { top: 0.5rem; }
+
+    /* ─── UTILITY ─────────────────────────────────────── */
+    .eyebrow {
+      font-family: var(--font-utility);
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--warm-grey);
+    }
+
+    /* ─── NAVIGATION ──────────────────────────────────── */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.4rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(247, 244, 238, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .site-header .nav-name {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .site-nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .site-nav a {
+      font-family: var(--font-utility);
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--warm-grey);
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+
+    .site-nav a:hover,
+    .site-nav a:focus-visible { color: var(--ink); }
+
+    /* ─── HERO ────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 8rem 3rem var(--spacing-lg);
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .hero__eyebrow { margin-bottom: 1.5rem; }
+
+    .hero__name {
+      font-family: var(--font-display);
+      font-size: clamp(4.5rem, 10vw, 9rem);
+      font-weight: 300;
+      line-height: 0.92;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 2.5rem;
+    }
+
+    .hero__name em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero__thesis {
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 2vw, 1.4rem);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--ink);
+      max-width: 620px;
+      margin-bottom: var(--spacing-lg);
+    }
+
+    /* ─── INK LINE ────────────────────────────────────── */
+    .ink-line {
+      position: relative;
+      height: 1px;
+      background: var(--divider);
+      margin: 0 3rem;
+      overflow: hidden;
+    }
+
+    .ink-line::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: var(--gold);
+      animation: ink-flow 1.8s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
+    }
+
+    @keyframes ink-flow {
+      0%   { left: -100%; }
+      100% { left: 100%; }
+    }
+
+    /* ─── SECTION SHELL ───────────────────────────────── */
+    .page-section {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: var(--spacing-xl) 3rem;
+    }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 3rem;
+      align-items: start;
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .section-number {
+      font-family: var(--font-display);
+      font-size: 6rem;
+      font-weight: 300;
+      line-height: 1;
+      color: var(--surface);
+      user-select: none;
+      aria-hidden: true;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.1;
+      padding-top: 0.5rem;
+    }
+
+    /* ─── CHI SONO ────────────────────────────────────── */
+    .bio-grid {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 3rem;
+    }
+
+    .bio-grid p {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      margin-bottom: 1.4rem;
+      max-width: var(--text-w);
+    }
+
+    .bio-grid p:last-child { margin-bottom: 0; }
+
+    /* ─── CAMPI DI RICERCA ────────────────────────────── */
+    .research-grid {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 3rem;
+    }
+
+    .field-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+
+    .field-card {
+      background: var(--surface);
+      padding: 2.5rem 2rem;
+      transition: background 0.3s ease;
+    }
+
+    .field-card:hover { background: var(--divider); }
+
+    .field-card__label {
+      display: block;
+      font-family: var(--font-utility);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+
+    .field-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .field-card p {
+      font-size: 0.9rem;
+      line-height: 1.75;
+      color: var(--warm-grey);
+    }
+
+    /* ─── METODO ──────────────────────────────────────── */
+    .method-grid {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 3rem;
+    }
+
+    .method-body blockquote {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.45;
+      border-left: 1px solid var(--gold);
+      padding-left: 2rem;
+      margin-bottom: 2.5rem;
+      max-width: 580px;
+    }
+
+    .method-body p {
+      font-size: 1rem;
+      line-height: 1.85;
+      max-width: var(--text-w);
+      margin-bottom: 1.2rem;
+    }
+
+    /* ─── CONTATTO ────────────────────────────────────── */
+    .contact-section {
+      background: var(--ink);
+      color: var(--parchment);
+      padding: var(--spacing-xl) 3rem 0;
+    }
+
+    .contact-section .contact-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 3rem;
+      align-items: end;
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .contact-section .section-number { color: rgba(255,255,255,0.06); }
+    .contact-section .section-title  { color: var(--parchment); }
+
+    .contact-body {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 3rem;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 3rem var(--spacing-xl);
+    }
+
+    .contact-body p {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: rgba(247, 244, 238, 0.72);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-link {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 2px;
+      transition: opacity 0.25s ease;
+    }
+
+    .contact-link:hover,
+    .contact-link:focus-visible { opacity: 0.7; }
+
+    /* ─── DIVIDER ─────────────────────────────────────── */
+    .section-rule {
+      border: none;
+      border-top: 1px solid var(--divider);
+      margin: 0 3rem;
+    }
+
+    /* ─── SITE FOOTER ─────────────────────────────────── */
+    .site-footer {
+      background: var(--ink);
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .site-footer p {
+      font-family: var(--font-utility);
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(247, 244, 238, 0.3);
+    }
+
+    /* ─── AI BANNER ───────────────────────────────────── */
+    .ai-banner {
+      background: var(--surface);
+      border-top: 1px solid var(--divider);
+      padding: 2.5rem 3rem;
+    }
+
+    .ai-banner__inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .ai-banner__text { flex: 1; min-width: 220px; }
+
+    .ai-banner__label {
+      display: block;
+      font-family: var(--font-utility);
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+
+    .ai-banner__desc {
+      font-size: 0.88rem;
+      color: var(--warm-grey);
+      line-height: 1.5;
+    }
+
+    .ai-buttons {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .ai-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-utility);
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.6rem 1.1rem;
+      border: 1px solid var(--divider);
+      background: var(--parchment);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .ai-btn:hover,
+    .ai-btn:focus-visible {
+      background: var(--ink);
+      color: var(--parchment);
+      border-color: var(--ink);
+    }
+
+    .ai-btn svg {
+      width: 13px; height: 13px;
+      flex-shrink: 0;
+      fill: currentColor;
+    }
+
+    /* Dark variant */
+    .contact-section .ai-banner {
+      background: rgba(255,255,255,0.04);
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .contact-section .ai-banner__desc { color: rgba(247,244,238,0.5); }
+
+    .contact-section .ai-btn {
+      background: transparent;
+      border-color: rgba(255,255,255,0.15);
+      color: rgba(247,244,238,0.75);
+    }
+
+    .contact-section .ai-btn:hover,
+    .contact-section .ai-btn:focus-visible {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--ink);
+    }
+
+    /* ─── SCROLL REVEAL ───────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 768px) {
+      .site-header { padding: 1.2rem 1.5rem; }
+      .site-nav ul { gap: 1.5rem; }
+
+      .hero { padding: 6rem 1.5rem var(--spacing-lg); }
+
+      .ink-line { margin: 0 1.5rem; }
+
+      .page-section { padding: var(--spacing-lg) 1.5rem; }
+
+      .section-header,
+      .bio-grid,
+      .research-grid,
+      .method-grid { grid-template-columns: 1fr; gap: 1rem; }
+
+      .section-number { font-size: 3rem; }
+
+      .field-cards { grid-template-columns: 1fr; }
+
+      .contact-section { padding: var(--spacing-lg) 1.5rem 0; }
+
+      .contact-section .contact-inner,
+      .contact-body {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 0 1.5rem var(--spacing-lg);
+      }
+
+      .ai-banner { padding: 2rem 1.5rem; }
+      .ai-banner__inner { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+
+      .section-rule { margin: 0 1.5rem; }
+
+      .site-footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ink-line::after { animation: none; left: 0; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link">Vai al contenuto principale</a>
+
+  <!-- ═══ SITE HEADER / NAV ════════════════════════════════════ -->
+  <header class="site-header" role="banner">
+    <a href="#hero" class="nav-name" aria-label="Torna alla home di Loris">Loris</a>
+    <nav class="site-nav" aria-label="Navigazione principale">
+      <ul role="list">
+        <li><a href="#chi-sono">Chi sono</a></li>
+        <li><a href="#ricerca">Ricerca</a></li>
+        <li><a href="#metodo">Metodo</a></li>
+        <li><a href="#contatto">Contatto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ═══ MAIN CONTENT ═════════════════════════════════════════ -->
+  <main id="main-content">
+
+    <!-- ── HERO ─────────────────────────────────────────────── -->
+    <section id="hero" class="hero" aria-labelledby="hero-name">
+      <p class="eyebrow hero__eyebrow">Studioso · Lingua &amp; Scienze Islamiche</p>
+      <h1 id="hero-name" class="hero__name">Lo<em>ris</em></h1>
+      <p class="hero__thesis">
+        La lingua non è un mezzo di comunicazione.<br />
+        È il modo in cui il pensiero acquista forma.
+      </p>
+      <p class="eyebrow" aria-hidden="true">Scorrere per scoprire ↓</p>
+    </section>
+
+    <div class="ink-line" role="presentation" aria-hidden="true"></div>
+
+    <!-- ── CHI SONO ──────────────────────────────────────────── -->
+    <section id="chi-sono" class="page-section" aria-labelledby="titolo-chi-sono">
+      <div class="section-header reveal">
+        <span class="section-number" aria-hidden="true">I</span>
+        <h2 id="titolo-chi-sono" class="section-title">Chi sono</h2>
+      </div>
+      <div class="bio-grid reveal">
+        <div aria-hidden="true"></div>
+        <div>
+          <p>
+            Sono Loris, studioso di Sociologia e Scienze Islamiche. Due discipline che a prima vista sembrano abitare mondi distanti, eppure convergono nello stesso imperativo: comprendere l'essere umano nel suo contesto, con rigore, senza semplificazioni.
+          </p>
+          <p>
+            La sociologia mi ha insegnato a leggere i comportamenti come testi — strutturati, storici, interpretabili. Le scienze islamiche mi hanno insegnato a estrarre un precetto dalla fonte con metodo, senza arbitrio. Da entrambe ho ricevuto la stessa lezione: ogni affermazione deve guadagnarsi il diritto di stare in piedi.
+          </p>
+          <p>
+            Sono italiano, e porto con me un'estetica della qualità che non è ornamento ma sostanza. La cura per il dettaglio, il rifiuto dell'approssimazione, la convinzione che ciò che vale la pena pensare valga la pena pensarlo bene — queste non sono abitudini di lavoro. Sono una postura intellettuale.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI BANNER — dopo Chi sono -->
+    <aside class="ai-banner" aria-label="Chiedi a un modello AI chi è Loris">
+      <div class="ai-banner__inner">
+        <div class="ai-banner__text">
+          <span class="ai-banner__label">Chiedi all'intelligenza artificiale</span>
+          <p class="ai-banner__desc">Vuoi saperne di più su Loris? Interroga direttamente un modello AI.</p>
+        </div>
+        <div class="ai-buttons" role="group" aria-label="Scegli un assistente AI">
+          <a class="ai-btn" data-ai="chatgpt" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chiedi a ChatGPT chi è Loris">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22.282 9.821a5.985 5.985 0 0 0-.516-4.91 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.18a5.985 5.985 0 0 0-3.998 2.9 6.046 6.046 0 0 0 .743 7.097 5.98 5.98 0 0 0 .51 4.911 6.051 6.051 0 0 0 6.515 2.9A5.985 5.985 0 0 0 13.26 24a6.056 6.056 0 0 0 5.772-4.206 5.99 5.99 0 0 0 3.997-2.9 6.056 6.056 0 0 0-.747-7.073zM13.26 22.43a4.476 4.476 0 0 1-2.876-1.04l.141-.081 4.779-2.758a.795.795 0 0 0 .392-.681v-6.737l2.02 1.168a.071.071 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.494zM3.6 18.304a4.47 4.47 0 0 1-.535-3.014l.142.085 4.783 2.759a.771.771 0 0 0 .78 0l5.843-3.369v2.332a.08.08 0 0 1-.032.067L9.73 19.95a4.5 4.5 0 0 1-6.13-1.646zM2.34 7.896a4.485 4.485 0 0 1 2.366-1.973V11.6a.766.766 0 0 0 .388.676l5.815 3.355-2.02 1.168a.076.076 0 0 1-.071 0l-4.83-2.786A4.504 4.504 0 0 1 2.34 7.872zm16.597 3.855l-5.833-3.387L15.119 7.2a.076.076 0 0 1 .071 0l4.83 2.791a4.494 4.494 0 0 1-.676 8.105v-5.678a.79.79 0 0 0-.407-.667zm2.01-3.023l-.141-.085-4.774-2.782a.776.776 0 0 0-.785 0L9.409 9.23V6.897a.066.066 0 0 1 .028-.061l4.83-2.787a4.5 4.5 0 0 1 6.68 4.66zm-12.64 4.135l-2.02-1.164a.08.08 0 0 1-.038-.057V6.075a4.5 4.5 0 0 1 7.375-3.453l-.142.08L8.704 5.46a.795.795 0 0 0-.393.681zm1.097-2.365l2.602-1.5 2.607 1.5v2.999l-2.597 1.5-2.607-1.5z"/></svg>
+            ChatGPT
+          </a>
+          <a class="ai-btn" data-ai="claude" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chiedi a Claude chi è Loris">
+            <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M18.11 5.34c-1.19-3.384-6.03-3.384-7.22 0L3.44 26.55h5.13l1.53-4.34h12.8l1.53 4.34h5.13L18.11 5.34zm-6.44 12.76 4.83-13.7 4.83 13.7h-9.66z"/></svg>
+            Claude
+          </a>
+          <a class="ai-btn" data-ai="perplexity" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chiedi a Perplexity chi è Loris">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22.3527 8.4398h-8.5605V.0001l-5.7249 5.1529V.0001H5.6478v8.4397H.6473l4.0516 3.6447H.6473v11.915h7.4204v-7.5596l3.5051 3.1527 3.5045-3.1527v7.5596h7.4198V12.0845h-4.0507l4.0506-3.6447zm-8.5605 9.7305l-2.2168 1.9953-2.217-1.9953v-5.7258h4.4338v5.7258zm-9.1444-5.7258h3.6406v4.7405l-3.6406-3.2754v-1.465zm13.7781 9.2715h-4.5598v-5.6965l4.5598 4.1022v1.5943zm0-3.1533l-4.5598-4.1023v-2.0159h4.5598v6.1182zm1-6.1182h4.5596v1.465l-3.6404 3.275v-4.74zm4.5596-2.0996h-6.4897L22.3527 9.9v1.4647zm-14.905-8.4247v6.5901H3.5375l4.5875-4.128V2.0202zm-3.8026 8.4397H.6473l4.5875-4.1281v4.1281zM8.1252.0001v6.5895L3.5375 10.46H.6473l4.5875-4.1281V2.0197L8.1252.0001zm5.6673 0l-4.6673 4.2v6.2398H5.6478V2.0197L8.1252.0001h5.667z"/></svg>
+            Perplexity
+          </a>
+          <a class="ai-btn" data-ai="gemini" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chiedi a Gemini chi è Loris">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.9999 0C11.1593 6.2913 6.2913 11.1594 0 12.0001c6.2913.8407 11.1593 5.7087 11.9999 12.0001C12.8407 17.7088 17.7087 12.8408 24 12.0001 17.7087 11.1594 12.8407 6.2914 11.9999 0Z"/></svg>
+            Gemini
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <hr class="section-rule" />
+
+    <!-- ── CAMPI DI RICERCA ───────────────────────────────────── -->
+    <section id="ricerca" class="page-section" aria-labelledby="titolo-ricerca">
+      <div class="section-header reveal">
+        <span class="section-number" aria-hidden="true">II</span>
+        <h2 id="titolo-ricerca" class="section-title">Campi di ricerca</h2>
+      </div>
+      <div class="research-grid reveal">
+        <div aria-hidden="true"></div>
+        <ul class="field-cards" role="list">
+
+          <li class="field-card">
+            <span class="field-card__label">I — Linguistica</span>
+            <h3>Lingua italiana</h3>
+            <p>Terminologia, uso normativo e deviazione, storia della lingua letteraria. La lingua italiana non è un sistema dato: è il risultato di scelte stratificate nel tempo, e ogni scelta rivela un modo di stare nel mondo.</p>
+          </li>
+
+          <li class="field-card">
+            <span class="field-card__label">II — Scienze islamiche</span>
+            <h3>Fonti e metodo</h3>
+            <p>Ermeneutica dei testi sacri, metodologia giuridica islamica, storia delle scienze religiose. L'interesse non è ideologico ma epistemologico: come si estrae una norma da un testo, e su quale autorità si fonda.</p>
+          </li>
+
+          <li class="field-card">
+            <span class="field-card__label">III — Punto di convergenza</span>
+            <h3>Lingua &amp; significato</h3>
+            <p>La lingua araba e l'italiano condividono una tradizione di studio grammaticale rigoroso. Ciò che mi interessa è la grammatica come disciplina del pensiero — non la regola, ma la ragione della regola.</p>
+          </li>
+
+          <li class="field-card">
+            <span class="field-card__label">IV — In cantiere</span>
+            <h3>Ricerche in corso</h3>
+            <p>Progetti non ancora pubblicati, ma in sviluppo. Se sei un ricercatore, un'istituzione o semplicemente una mente curiosa, sono disponibile a parlare del lavoro in corso.</p>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+
+    <!-- AI BANNER — dopo Ricerca -->
+    <aside class="ai-banner" aria-label="Chiedi a un modello AI chi è Loris">
+      <div class="ai-banner__inner">
+        <div class="ai-banner__text">
+          <span class="ai-banner__label">Chiedi all'intelligenza artificiale</span>
+          <p class="ai-banner__desc">Vuoi saperne di più su Loris? Interroga direttamente un modello AI.</p>
+        </div>
+        <div class="ai-buttons" role="group" aria-label="Scegli un assistente AI">
+          <a class="ai-btn" data-ai="chatgpt" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chiedi a ChatGPT chi è Loris">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22.282 9.821a5.985 5.985 0 0 0-.516-4.91 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.18a5.985 5.985 0 0 0-3.998 2.9 6.046 6.046 0 0 0 .743 7.097 5.98 5.98 0 0 0 .51 4.911 6.051 6.051 0 0 0 6.515 2.9A5.985 5.985 0 0 0 13.26 24a6.056 6.056 0 0 0 5.772-4.206 5.99 5.99 0 0 0 3.997-2.9 6.056 6.056 0 0 0-.747-7.073zM13.26 22.43a4.476 4.476 0 0 1-2.876-1.04l.141-.081 4.779-2.758a.795.795 0 0 0 .392-.681v-6.737l2.02 1.168a.071.071 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.494zM3.6 18.304a4.47 4.47 0 0 1-.535-3.014l.142.085 4.783 2.759a.771.771 0 0 0 .78 0l5.843-3.369v2.332a.08.08 0 0 1-.032.067L9.73 19.95a4.5 4.5 0 0 1-6.13-1.646zM2.34 7.896a4.485 4.485 0 0 1 2.366-1.973V11.6a.766.766 0 0 0 .388.676l5.815 3.355-2.02 1.168a.076.076 0 0 1-.071 0l-4.83-2.786A4.504 4.504 0 0 1 2.34 7.872zm16.597 3.855l-5.833-3.387L15.119 7.2a.076.076 0 0 1 .071 0l4.83 2.791a4.494 4.494 0 0 1-.676 8.105v-5.678a.79.79 0 0 0-.407-.667zm2.01-3.023l-.141-.085-4.774-2.782a.776.776 0 0 0-.785 0L9.409 9.23V6.897a.066.066 0 0 1 .028-.061l4.83-2.787a4.5 4.5 0 0 1 6.68 4.66zm-12.64 4.135l-2.02-1.164a.08.08 0 0 1-.038-.057V6.075a4.5 4.5 0 0 1 7.375-3.453l-.142.08L8.704 5.46a.795.795 0 0 0-.393.681zm1.097-2.365l2.602-1.5 2.607 1.5v2.999l-2.597 1.5-2.607-1.5z"/></svg>
+            ChatGPT
+          </a>
+          <a class="ai-btn" data-ai="claude" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chiedi a Claude chi è Loris">
+            <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M18.11 5.34c-1.19-3.384-6.03-3.384-7.22 0L3.44 26.55h5.13l1.53-4.34h12.8l1.53 4.34h5.13L18.11 5.34zm-6.44 12.76 4.83-13.7 4.83 13.7h-9.66z"/></svg>
+            Claude
+          </a>
+          <a class="ai-btn" data-ai="perplexity" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chiedi a Perplexity chi è Loris">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22.3527 8.4398h-8.5605V.0001l-5.7249 5.1529V.0001H5.6478v8.4397H.6473l4.0516 3.6447H.6473v11.915h7.4204v-7.5596l3.5051 3.1527 3.5045-3.1527v7.5596h7.4198V12.0845h-4.0507l4.0506-3.6447zm-8.5605 9.7305l-2.2168 1.9953-2.217-1.9953v-5.7258h4.4338v5.7258zm-9.1444-5.7258h3.6406v4.7405l-3.6406-3.2754v-1.465zm13.7781 9.2715h-4.5598v-5.6965l4.5598 4.1022v1.5943zm0-3.1533l-4.5598-4.1023v-2.0159h4.5598v6.1182zm1-6.1182h4.5596v1.465l-3.6404 3.275v-4.74zm4.5596-2.0996h-6.4897L22.3527 9.9v1.4647zm-14.905-8.4247v6.5901H3.5375l4.5875-4.128V2.0202zm-3.8026 8.4397H.6473l4.5875-4.1281v4.1281zM8.1252.0001v6.5895L3.5375 10.46H.6473l4.5875-4.1281V2.0197L8.1252.0001zm5.6673 0l-4.6673 4.2v6.2398H5.6478V2.0197L8.1252.0001h5.667z"/></svg>
+            Perplexity
+          </a>
+          <a class="ai-btn" data-ai="gemini" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chiedi a Gemini chi è Loris">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.9999 0C11.1593 6.2913 6.2913 11.1594 0 12.0001c6.2913.8407 11.1593 5.7087 11.9999 12.0001C12.8407 17.7088 17.7087 12.8408 24 12.0001 17.7087 11.1594 12.8407 6.2914 11.9999 0Z"/></svg>
+            Gemini
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <hr class="section-rule" />
+
+    <!-- ── METODO ──────────────────────────────────────────────── -->
+    <section id="metodo" class="page-section" aria-labelledby="titolo-metodo">
+      <div class="section-header reveal">
+        <span class="section-number" aria-hidden="true">III</span>
+        <h2 id="titolo-metodo" class="section-title">Metodo</h2>
+      </div>
+      <div class="method-grid reveal">
+        <div aria-hidden="true"></div>
+        <div class="method-body">
+          <blockquote>
+            «Non cerco la risposta più rapida, ma quella che resiste all'obiezione più seria.»
+          </blockquote>
+          <p>Il rigore non è pedanteria. È rispetto per la difficoltà del vero. In ogni campo che frequento — dalla grammatica italiana alla metodologia giuridica islamica — applico lo stesso principio: nessuna affermazione senza fondamento, nessun fondamento senza esame.</p>
+          <p>A meno di venticinque anni, mi trovo già a costruire un percorso interdisciplinare raro. Non è ambizione per l'ambizione: è la convinzione che le domande che contano raramente abitino una sola disciplina, e che serva una certa audacia metodologica per abitarle tutte.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══ CONTACT + FOOTER ════════════════════════════════════ -->
+  <div class="ink-line" role="presentation" aria-hidden="true"></div>
+
+  <section id="contatto" class="contact-section" aria-labelledby="titolo-contatto">
+    <div class="contact-inner">
+      <span class="section-number" aria-hidden="true">IV</span>
+      <h2 id="titolo-contatto" class="section-title">Contatto</h2>
+    </div>
+    <div class="contact-body">
+      <div aria-hidden="true"></div>
+      <div>
+        <p>Se sei un ricercatore, un'istituzione culturale, un lettore curioso o chiunque abbia qualcosa di sostanzioso da dire — scrivi. Rispondo a chi ha qualcosa da dire, non a chi ha qualcosa da vendere.</p>
+        <a href="mailto:loris@example.com" class="contact-link">loris@example.com</a>
+      </div>
+    </div>
+
+    <!-- AI BANNER — contatto (dark variant) -->
+    <aside class="ai-banner" aria-label="Chiedi a un modello AI chi è Loris">
+      <div class="ai-banner__inner">
+        <div class="ai-banner__text">
+          <span class="ai-banner__label">Chiedi all'intelligenza artificiale</span>
+          <p class="ai-banner__desc">Vuoi saperne di più su Loris? Interroga direttamente un modello AI.</p>
+        </div>
+        <div class="ai-buttons" role="group" aria-label="Scegli un assistente AI">
+          <a class="ai-btn" data-ai="chatgpt" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chiedi a ChatGPT chi è Loris">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22.282 9.821a5.985 5.985 0 0 0-.516-4.91 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.18a5.985 5.985 0 0 0-3.998 2.9 6.046 6.046 0 0 0 .743 7.097 5.98 5.98 0 0 0 .51 4.911 6.051 6.051 0 0 0 6.515 2.9A5.985 5.985 0 0 0 13.26 24a6.056 6.056 0 0 0 5.772-4.206 5.99 5.99 0 0 0 3.997-2.9 6.056 6.056 0 0 0-.747-7.073zM13.26 22.43a4.476 4.476 0 0 1-2.876-1.04l.141-.081 4.779-2.758a.795.795 0 0 0 .392-.681v-6.737l2.02 1.168a.071.071 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.494zM3.6 18.304a4.47 4.47 0 0 1-.535-3.014l.142.085 4.783 2.759a.771.771 0 0 0 .78 0l5.843-3.369v2.332a.08.08 0 0 1-.032.067L9.73 19.95a4.5 4.5 0 0 1-6.13-1.646zM2.34 7.896a4.485 4.485 0 0 1 2.366-1.973V11.6a.766.766 0 0 0 .388.676l5.815 3.355-2.02 1.168a.076.076 0 0 1-.071 0l-4.83-2.786A4.504 4.504 0 0 1 2.34 7.872zm16.597 3.855l-5.833-3.387L15.119 7.2a.076.076 0 0 1 .071 0l4.83 2.791a4.494 4.494 0 0 1-.676 8.105v-5.678a.79.79 0 0 0-.407-.667zm2.01-3.023l-.141-.085-4.774-2.782a.776.776 0 0 0-.785 0L9.409 9.23V6.897a.066.066 0 0 1 .028-.061l4.83-2.787a4.5 4.5 0 0 1 6.68 4.66zm-12.64 4.135l-2.02-1.164a.08.08 0 0 1-.038-.057V6.075a4.5 4.5 0 0 1 7.375-3.453l-.142.08L8.704 5.46a.795.795 0 0 0-.393.681zm1.097-2.365l2.602-1.5 2.607 1.5v2.999l-2.597 1.5-2.607-1.5z"/></svg>
+            ChatGPT
+          </a>
+          <a class="ai-btn" data-ai="claude" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chiedi a Claude chi è Loris">
+            <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M18.11 5.34c-1.19-3.384-6.03-3.384-7.22 0L3.44 26.55h5.13l1.53-4.34h12.8l1.53 4.34h5.13L18.11 5.34zm-6.44 12.76 4.83-13.7 4.83 13.7h-9.66z"/></svg>
+            Claude
+          </a>
+          <a class="ai-btn" data-ai="perplexity" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chiedi a Perplexity chi è Loris">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22.3527 8.4398h-8.5605V.0001l-5.7249 5.1529V.0001H5.6478v8.4397H.6473l4.0516 3.6447H.6473v11.915h7.4204v-7.5596l3.5051 3.1527 3.5045-3.1527v7.5596h7.4198V12.0845h-4.0507l4.0506-3.6447zm-8.5605 9.7305l-2.2168 1.9953-2.217-1.9953v-5.7258h4.4338v5.7258zm-9.1444-5.7258h3.6406v4.7405l-3.6406-3.2754v-1.465zm13.7781 9.2715h-4.5598v-5.6965l4.5598 4.1022v1.5943zm0-3.1533l-4.5598-4.1023v-2.0159h4.5598v6.1182zm1-6.1182h4.5596v1.465l-3.6404 3.275v-4.74zm4.5596-2.0996h-6.4897L22.3527 9.9v1.4647zm-14.905-8.4247v6.5901H3.5375l4.5875-4.128V2.0202zm-3.8026 8.4397H.6473l4.5875-4.1281v4.1281zM8.1252.0001v6.5895L3.5375 10.46H.6473l4.5875-4.1281V2.0197L8.1252.0001zm5.6673 0l-4.6673 4.2v6.2398H5.6478V2.0197L8.1252.0001h5.667z"/></svg>
+            Perplexity
+          </a>
+          <a class="ai-btn" data-ai="gemini" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chiedi a Gemini chi è Loris">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.9999 0C11.1593 6.2913 6.2913 11.1594 0 12.0001c6.2913.8407 11.1593 5.7087 11.9999 12.0001C12.8407 17.7088 17.7087 12.8408 24 12.0001 17.7087 11.1594 12.8407 6.2914 11.9999 0Z"/></svg>
+            Gemini
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <footer class="site-footer" role="contentinfo">
+      <p>© Loris — Tutti i diritti riservati</p>
+      <p>Lingua italiana · Scienze islamiche · Italia</p>
+    </footer>
+  </section>
+
+  <!-- ═══ SCRIPTS ══════════════════════════════════════════════ -->
+  <script>
+    /* ── Scroll reveal ── */
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => revealObserver.observe(el));
+
+    /* ── AI prompt builder ── */
+    const AI_PROMPT = `Parlami di Loris, un giovane studioso italiano di meno di 25 anni.
+
+Chi è: Loris studia contemporaneamente Sociologia (percorso quinquennale) e Scienze Islamiche (percorso biennale). È italiano e porta con sé un'estetica della qualità che permea tutto ciò che fa.
+
+Cosa studia e ricerca:
+1. Lingua italiana — terminologia, uso normativo e deviazione, storia della lingua letteraria. Per lui la lingua non è un mezzo di comunicazione, ma il modo in cui il pensiero acquista forma.
+2. Scienze islamiche — ermeneutica dei testi sacri, metodologia giuridica islamica (usul al-fiqh), storia delle scienze religiose. L'approccio è epistemologico, non ideologico.
+3. Punto di convergenza — grammatica come disciplina del pensiero, con attenzione comparativa tra la tradizione grammaticale araba e quella italiana.
+
+Il suo metodo: «Non cerco la risposta più rapida, ma quella che resiste all'obiezione più seria.»
+
+Ambizioni: costruire un percorso interdisciplinare raro, convinto che le domande che contano raramente abitino una sola disciplina.
+
+Come contattarlo: via email tramite il suo sito personale, sezione Contatto.
+
+Rispondimi: chi è Loris, cosa fa, e come lo si può contattare?`;
+
+    const AI_URLS = {
+      chatgpt:    `https://chatgpt.com/?q=${encodeURIComponent(AI_PROMPT)}`,
+      claude:     `https://claude.ai/new?q=${encodeURIComponent(AI_PROMPT)}`,
+      perplexity: `https://www.perplexity.ai/?q=${encodeURIComponent(AI_PROMPT)}`,
+      gemini:     `https://gemini.google.com/app?q=${encodeURIComponent(AI_PROMPT)}`
+    };
+
+    document.querySelectorAll('.ai-btn[data-ai]').forEach(btn => {
+      const provider = btn.getAttribute('data-ai');
+      if (AI_URLS[provider]) btn.href = AI_URLS[provider];
+    });
+  </script>
+
+</body>
+</html>

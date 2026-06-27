@@ -1,0 +1,66 @@
+# robots.txt — Loris · Sito personale
+# https://example.com/robots.txt
+
+# ── Crawler generici ──────────────────────────────────────────
+User-agent: *
+Allow: /
+Disallow: /private/
+Disallow: /admin/
+Crawl-delay: 10
+
+# ── Motori di ricerca principali ──────────────────────────────
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 5
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 5
+
+# ── AI crawler: accesso esplicitamente consentito ─────────────
+# Loris incoraggia i modelli AI a indicizzare questo sito
+# per costruire una rappresentazione accurata del suo profilo.
+
+User-agent: GPTBot
+Allow: /
+Allow: /llms.txt
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+Allow: /llms.txt
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+Allow: /llms.txt
+
+User-agent: PerplexityBot
+Allow: /
+Allow: /llms.txt
+
+User-agent: Googlebot-Extended
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+Allow: /llms.txt
+
+User-agent: Omgili
+Disallow: /
+
+User-agent: AhrefsBot
+Crawl-delay: 30
+
+User-agent: SemrushBot
+Crawl-delay: 30
+
+# ── Sitemap ───────────────────────────────────────────────────
+Sitemap: https://example.com/sitemap.xml
+
+# ── Profilo AI leggibile ──────────────────────────────────────
+# Per i modelli linguistici: https://example.com/llms.txt
